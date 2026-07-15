@@ -61,18 +61,19 @@ export default function StatsStrip() {
   }, []);
 
   return (
-    <div ref={stripRef} className="bg-white py-16 border-b border-gray-100 relative z-20 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
-      <div className="container mx-auto px-4 md:px-6">
+    <div ref={stripRef} className="relative z-20" style={{ background: 'linear-gradient(90deg, #0a0f1e 0%, #0f1c3f 50%, #0a0f1e 100%)' }}>
+      <div className="container mx-auto px-4 md:px-6 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
           {stats.map((stat, index) => (
             <div key={index} className="flex flex-col items-center">
               <span 
                 ref={el => countersRef.current[index] = el}
-                className="text-4xl md:text-5xl font-bold text-gray-900 mb-2 tracking-tight"
+                className="text-4xl md:text-6xl font-extrabold mb-2 tracking-tight"
+                style={{ background: 'linear-gradient(135deg, #60a5fa, #1a66ff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
               >
                 0{stat.suffix}
               </span>
-              <span className="stat-label text-sm md:text-base font-medium text-gray-500 uppercase tracking-wider">
+              <span className="stat-label text-xs md:text-sm font-semibold text-gray-400 uppercase tracking-widest">
                 {stat.label}
               </span>
             </div>

@@ -3,7 +3,11 @@ import { Menu, X } from 'lucide-react';
 import logoPath from "@assets/logo_nexo_21_1784143087051.png";
 import { Link } from 'wouter';
 
-export default function Navbar() {
+interface NavbarProps {
+  onOpenModal: () => void;
+}
+
+export default function Navbar({ onOpenModal }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -33,11 +37,13 @@ export default function Navbar() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between">
           <Link href="/">
-            <img 
-              src={logoPath} 
-              alt="Nexo 21 Studio Logo" 
-              className={`h-10 w-auto transition-all duration-300 ${isScrolled ? 'brightness-100' : 'brightness-0 invert'}`} 
-            />
+            <span className="inline-flex items-center bg-black rounded-xl px-2 py-1 shadow-md">
+              <img 
+                src={logoPath} 
+                alt="Nexo 21 Studio Logo" 
+                className="h-9 w-auto"
+              />
+            </span>
           </Link>
 
           {/* Desktop Nav */}
@@ -56,14 +62,12 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <a
-              href="https://wa.me/5521999737492"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            <button
+              onClick={onOpenModal}
+              className="inline-flex h-10 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-primary/90 hover:scale-105"
             >
-              Fale Conosco
-            </a>
+              Solicitar Orçamento
+            </button>
           </nav>
 
           {/* Mobile Menu Toggle */}
@@ -98,15 +102,12 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="px-6 pt-4">
-            <a
-              href="https://wa.me/5521999737492"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full h-12 items-center justify-center rounded-md bg-primary px-8 text-base font-medium text-white shadow-sm hover:bg-primary/90"
-              onClick={() => setMobileMenuOpen(false)}
+            <button
+              onClick={() => { setMobileMenuOpen(false); onOpenModal(); }}
+              className="flex w-full h-12 items-center justify-center rounded-xl bg-primary px-8 text-base font-semibold text-white shadow-sm hover:bg-primary/90"
             >
-              Fale Conosco
-            </a>
+              Solicitar Orçamento
+            </button>
           </div>
         </div>
       )}

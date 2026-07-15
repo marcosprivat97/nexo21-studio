@@ -2,12 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 
-import gymThumb from '@assets/generated_images/portfolio-gym.jpg';
-import beachThumb from '@assets/generated_images/portfolio-beach.jpg';
-import tourThumb from '@assets/generated_images/portfolio-tour.jpg';
-import cleanThumb from '@assets/generated_images/portfolio-cleaning.jpg';
-import healthThumb from '@assets/generated_images/portfolio-health.jpg';
-import dentalThumb from '@assets/generated_images/portfolio-dental.jpg';
+import gymThumb from '@assets/portfolio_academiafocus.png';
+import beachThumb from '@assets/portfolio_barracasolemar.png';
+import tourThumb from '@assets/portfolio_joelriotour.png';
+import cleanThumb from '@assets/portfolio_alwaysclean.png';
+import healthThumb from '@assets/portfolio_gynexpress.png';
+import dentalThumb from '@assets/portfolio_sebastiani.png';
 
 const projects = [
   {
