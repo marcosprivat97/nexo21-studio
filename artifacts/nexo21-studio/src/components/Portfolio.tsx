@@ -18,6 +18,27 @@ const projects = [
     image: gymThumb
   },
   {
+    title: 'Always Clean',
+    category: 'Limpeza Corporativa',
+    description: 'Landing page de alta conversão para captação de clientes B2B e orçamentos.',
+    url: 'https://alwaysclean.com.br/',
+    image: cleanThumb
+  },
+  {
+    title: 'Odontologia Sebastiani',
+    category: 'Clínica Odontológica',
+    description: 'Site sofisticado focado em transmitir credibilidade e facilitar agendamentos.',
+    url: 'https://odontologiasebastiani.vercel.app/',
+    image: dentalThumb
+  },
+  {
+    title: 'Gynexpress',
+    category: 'Saúde / App',
+    description: 'Aplicativo mobile e sistema web para agendamento rápido de consultas e exames.',
+    url: 'https://gynexpress.app.br/',
+    image: healthThumb
+  },
+  {
     title: 'Barraca Solemar',
     category: 'Praia / Eventos',
     description: 'Presença digital elegante para barraca de praia premium, com cardápio online.',
@@ -30,27 +51,6 @@ const projects = [
     description: 'Plataforma de agendamento e vitrine de pacotes turísticos no Rio de Janeiro.',
     url: 'https://joelriotour.vercel.app/',
     image: tourThumb
-  },
-  {
-    title: 'Always Clean',
-    category: 'Limpeza Corporativa',
-    description: 'Landing page de alta conversão para captação de clientes B2B e orçamentos.',
-    url: 'https://alwaysclean.com.br/',
-    image: cleanThumb
-  },
-  {
-    title: 'Gynexpress',
-    category: 'Saúde / App',
-    description: 'Aplicativo mobile e sistema web para agendamento rápido de consultas e exames.',
-    url: 'https://gynexpress.app.br/',
-    image: healthThumb
-  },
-  {
-    title: 'Odontologia Sebastiani',
-    category: 'Clínica Odontológica',
-    description: 'Site sofisticado focado em transmitir credibilidade e facilitar agendamentos.',
-    url: 'https://odontologiasebastiani.vercel.app/',
-    image: dentalThumb
   }
 ];
 

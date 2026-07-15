@@ -18,7 +18,7 @@ export default function WhatsAppButton() {
 
       {/* Tooltip on hover */}
       <span className="absolute right-full mr-4 bg-gray-900 text-white text-sm py-2 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg">
-        Fale com um Especialista
+        Falar com Marcos Fernandes
         <span className="absolute top-1/2 -right-1 -translate-y-1/2 border-4 border-transparent border-l-gray-900" />
       </span>
     </motion.a>

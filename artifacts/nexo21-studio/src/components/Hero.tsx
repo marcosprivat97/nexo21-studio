@@ -99,8 +99,8 @@ export default function Hero({ onOpenModal }: HeroProps) {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center">
+      {/* Scroll indicator — hidden on mobile to avoid overlapping the WhatsApp FAB */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center">
         <span className="text-white/50 text-xs font-medium mb-2 uppercase tracking-widest">Role para baixo</span>
         <div className="w-[1px] h-10 bg-gradient-to-b from-white/50 to-transparent animate-pulse" />
       </div>
