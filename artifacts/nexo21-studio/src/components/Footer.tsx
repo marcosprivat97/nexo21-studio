@@ -10,7 +10,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-center md:items-start text-center md:text-left">
           
           <div className="flex flex-col items-center md:items-start">
-            <img src={logoPath} alt="Nexo 21 Studio Logo" className="h-10 w-auto mb-4 brightness-0 invert" />
+            <span className="inline-flex items-center bg-black rounded-xl px-2 py-1 shadow-md mb-4">
+              <img src={logoPath} alt="Nexo 21 Studio Logo" className="h-9 w-auto" />
+            </span>
             <p className="text-sm max-w-xs">
               Transformando ideias em experiências digitais de alto impacto. Design premium e performance para o seu negócio.
             </p>

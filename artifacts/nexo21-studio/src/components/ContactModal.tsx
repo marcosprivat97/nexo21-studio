@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, MessageCircle, Send, User, Phone, Briefcase, ChevronDown } from 'lucide-react';
+import { X, Send, User, Phone, Briefcase, ChevronDown } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -66,7 +67,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 </button>
                 <div className="relative z-10">
                   <div className="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-4">
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
                     Resposta em minutos
                   </div>
                   <h2 className="text-2xl font-bold text-white mb-1">Solicitar Orçamento</h2>

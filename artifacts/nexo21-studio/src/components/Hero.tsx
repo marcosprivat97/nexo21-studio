@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { MessageCircle, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { gsap } from 'gsap';
+import WhatsAppIcon from './WhatsAppIcon';
 import heroBg from '@assets/generated_images/hero-bg.jpg';
 
 interface HeroProps {
@@ -90,7 +91,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
               data-testid="link-hero-whatsapp"
               className="w-full sm:w-auto inline-flex h-14 items-center justify-center gap-2.5 rounded-xl bg-white/10 backdrop-blur-md px-8 text-base font-semibold text-white border border-white/25 transition-all hover:bg-white/20"
             >
-              <MessageCircle className="w-5 h-5" />
+              <WhatsAppIcon className="w-5 h-5" />
               Falar no WhatsApp
             </a>
           </div>

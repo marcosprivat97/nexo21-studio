@@ -1,6 +1,7 @@
 import React from 'react';
-import { MessageCircle, Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function Contact() {
   return (
@@ -27,7 +28,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full h-16 items-center justify-center gap-3 rounded-xl bg-[#25D366] px-8 text-lg font-bold text-white shadow-lg transition-all hover:bg-[#20bd5a] hover:scale-[1.02]"
                 >
-                  <MessageCircle className="w-6 h-6" />
+                  <WhatsAppIcon className="w-6 h-6" />
                   Iniciar no WhatsApp
                 </a>
               </div>
@@ -45,7 +46,7 @@ export default function Contact() {
                   className="flex items-start gap-4"
                 >
                   <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-6 h-6 text-primary" />
+                    <WhatsAppIcon className="w-6 h-6 text-[#25D366]" />
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-1">WhatsApp</h4>
