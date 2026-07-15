@@ -1,6 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { FileText } from 'lucide-react';
-import { gsap } from 'gsap';
+import React from 'react';
+import { FileText, ArrowDown, MapPin, Star } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import heroBg from '@assets/generated_images/hero-bg.jpg';
 
@@ -8,101 +7,153 @@ interface HeroProps {
   onOpenModal: () => void;
 }
 
+const services = ['Sites Profissionais', 'Landing Pages', 'Apps Android', 'Automações'];
+
+const stats = [
+  { value: '100+', label: 'Projetos entregues' },
+  { value: '5 anos', label: 'No mercado' },
+  { value: '98%', label: 'Clientes satisfeitos' },
+];
+
 export default function Hero({ onOpenModal }: HeroProps) {
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const text = headlineRef.current?.innerText || '';
-      if (!headlineRef.current) return;
-
-      headlineRef.current.innerHTML = '';
-      const words = text.split(' ');
-      words.forEach((word) => {
-        const outer = document.createElement('span');
-        outer.style.cssText = 'display:inline-block;overflow:hidden;margin-right:0.25em;padding-bottom:0.1em;vertical-align:bottom';
-        const inner = document.createElement('span');
-        inner.innerText = word;
-        inner.style.display = 'inline-block';
-        inner.className = 'hero-word';
-        outer.appendChild(inner);
-        headlineRef.current?.appendChild(outer);
-      });
-
-      gsap.fromTo(
-        '.hero-word',
-        { y: 80, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, stagger: 0.055, ease: 'power3.out', delay: 0.15 }
-      );
-    });
-
-    return () => ctx.revert();
-  }, []);
 
   return (
-    <section className="relative h-[100dvh] flex items-center justify-center overflow-hidden">
-      {/* Background Image & Overlay */}
+    <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
+      {/* ── Background ── */}
       <div className="absolute inset-0 z-0">
         <img
           src={heroBg}
-          alt="Nexo 21 Studio Workspace"
-          className="w-full h-full object-cover object-center"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-center scale-105"
         />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(5,10,25,0.75) 0%, rgba(5,10,25,0.60) 60%, rgba(5,10,25,0.88) 100%)' }} />
+        {/* Near-solid dark overlay so text is always legible */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(110deg, rgba(3,7,20,0.97) 0%, rgba(3,7,20,0.92) 55%, rgba(3,7,20,0.78) 100%)',
+          }}
+        />
+        {/* Blue atmospheric glow — bottom left */}
+        <div
+          className="absolute bottom-0 left-0 w-[600px] h-[500px] pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse at 20% 100%, rgba(30,100,255,0.20) 0%, transparent 70%)',
+          }}
+        />
+        {/* Subtle top-right accent */}
+        <div
+          className="absolute top-0 right-0 w-[400px] h-[400px] pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse at 80% 0%, rgba(30,100,255,0.10) 0%, transparent 65%)',
+          }}
+        />
       </div>
 
-      <div className="container relative z-10 mx-auto px-4 md:px-6 pt-20 text-center">
-        <div className="max-w-4xl mx-auto">
+      {/* ── Content ── */}
+      <div className="container relative z-10 mx-auto px-5 md:px-10 pt-28 pb-16 md:pt-32 md:pb-20">
+        <div className="max-w-3xl">
 
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-8">
-            <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" />
-            Agência Digital Rio de Janeiro — Atendimento Nacional
+          {/* Service tags */}
+          <div className="flex flex-wrap gap-2 mb-7">
+            {services.map((s) => (
+              <span
+                key={s}
+                className="hero-tag inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-blue-500/40 bg-blue-500/10 text-blue-300 backdrop-blur-sm"
+              >
+                {s}
+              </span>
+            ))}
           </div>
 
-          {/* Headline — GSAP word-by-word */}
-          <h1
-            ref={headlineRef}
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]"
-          >
-            Transformamos Ideias em Experiências Digitais
+          {/* Location pill */}
+          <div className="hero-location inline-flex items-center gap-1.5 text-gray-400 text-sm mb-6">
+            <MapPin className="w-3.5 h-3.5 text-blue-400" />
+            <span>Rio de Janeiro — Atendimento Nacional</span>
+          </div>
+
+          {/* Main headline */}
+          <h1 className="font-extrabold tracking-tight leading-[1.05] mb-6">
+            <span className="hero-line-1 block text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white">
+              Criamos Sites
+            </span>
+            <span className="hero-line-2 block text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+              {/* "que Vendem" highlighted in electric blue */}
+              <span
+                style={{
+                  background: 'linear-gradient(90deg, #3b82f6 0%, #1a66ff 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                que Vendem.
+              </span>
+            </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Sites, landing pages, apps Android e automações que transformam visitantes em clientes. Mais de{' '}
-            <strong className="text-white font-semibold">100 projetos</strong> entregues em todo o Brasil.
+          <p className="hero-sub text-base md:text-lg text-gray-300 leading-relaxed mb-10 max-w-xl">
+            A agência digital do Rio de Janeiro que transforma a presença online do seu negócio em uma{' '}
+            <strong className="text-white font-semibold">máquina de atrair clientes</strong> — com design premium e performance impecável.
           </p>
 
+          {/* Stats */}
+          <div className="flex flex-wrap gap-x-8 gap-y-3 mb-10">
+            {stats.map((s) => (
+              <div key={s.label} className="hero-stat flex items-center gap-2">
+                <Star className="w-3.5 h-3.5 text-blue-400 fill-blue-400 shrink-0" />
+                <span className="text-white font-bold text-sm">{s.value}</span>
+                <span className="text-gray-400 text-sm">{s.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Divider */}
+          <div className="w-16 h-px bg-blue-500/50 mb-10" />
+
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={onOpenModal}
-              data-testid="button-hero-orcamento"
-              className="w-full sm:w-auto inline-flex h-14 items-center justify-center gap-2.5 rounded-xl bg-primary px-8 text-base font-bold text-white shadow-xl shadow-blue-600/30 transition-all hover:bg-primary/90 hover:scale-105 hover:shadow-blue-500/50"
+              className="hero-cta group inline-flex h-13 items-center justify-center gap-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-700/30 transition-all hover:scale-[1.03] hover:shadow-blue-500/40"
             >
-              <FileText className="w-5 h-5" />
+              <FileText className="w-4.5 h-4.5" />
               Solicitar Orçamento Grátis
             </button>
             <a
               href="https://wa.me/5521999737492"
               target="_blank"
               rel="noopener noreferrer"
-              data-testid="link-hero-whatsapp"
-              className="w-full sm:w-auto inline-flex h-14 items-center justify-center gap-2.5 rounded-xl bg-white/10 backdrop-blur-md px-8 text-base font-semibold text-white border border-white/25 transition-all hover:bg-white/20"
+              className="hero-cta inline-flex h-13 items-center justify-center gap-2.5 rounded-xl border border-white/20 bg-white/8 backdrop-blur-sm hover:bg-white/15 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:border-white/35"
             >
-              <WhatsAppIcon className="w-5 h-5" />
-              Falar no WhatsApp
+              <WhatsAppIcon className="w-4.5 h-4.5" />
+              Falar com Marcos Fernandes
+            </a>
+            <a
+              href="#portfolio"
+              className="hero-cta inline-flex h-13 items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-medium text-gray-400 hover:text-white transition-colors"
+            >
+              Ver Portfólio
+              <ArrowDown className="w-4 h-4" />
             </a>
           </div>
 
         </div>
       </div>
 
-      {/* Scroll indicator — hidden on mobile to avoid overlapping the WhatsApp FAB */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center">
-        <span className="text-white/50 text-xs font-medium mb-2 uppercase tracking-widest">Role para baixo</span>
-        <div className="w-[1px] h-10 bg-gradient-to-b from-white/50 to-transparent animate-pulse" />
+      {/* Scroll indicator — desktop only */}
+      <div className="absolute bottom-8 right-8 z-10 hidden md:flex flex-col items-center gap-2">
+        <span
+          className="text-gray-500 text-[10px] font-semibold uppercase tracking-[0.2em]"
+          style={{ writingMode: 'vertical-rl' }}
+        >
+          Role para baixo
+        </span>
+        <div className="w-px h-12 bg-gradient-to-b from-blue-500/60 to-transparent" />
       </div>
     </section>
   );
