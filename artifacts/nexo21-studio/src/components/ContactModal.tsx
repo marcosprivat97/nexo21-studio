@@ -24,7 +24,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Olá! Me chamo *${name}*.\n\nTenho interesse em: *${service || 'Serviço não especificado'}*\n\n${message ? `Mensagem: ${message}\n\n` : ''}Entre em contato comigo pelo número: *${phone}*`;
+    const text = `Olá, Marcos! Meu nome é *${name}* e tenho interesse em: *${service || 'Serviço não especificado'}*.\n\n${message ? `${message}\n\n` : ''}Meu WhatsApp: *${phone}*`;
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/5521999737492?text=${encoded}`, '_blank');
     onClose();
@@ -71,7 +71,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     Resposta em minutos
                   </div>
                   <h2 className="text-2xl font-bold text-white mb-1">Solicitar Orçamento</h2>
-                  <p className="text-gray-400 text-sm">Preencha e falaremos com você pelo WhatsApp.</p>
+                  <p className="text-gray-400 text-sm">Preencha o formulário e Marcos Fernandes entrará em contato.</p>
                 </div>
               </div>
 

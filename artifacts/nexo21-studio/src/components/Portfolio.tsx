@@ -32,9 +32,9 @@ const projects = [
     image: dentalThumb
   },
   {
-    title: 'Gynexpress',
-    category: 'Saúde / App',
-    description: 'Aplicativo mobile e sistema web para agendamento rápido de consultas e exames.',
+    title: 'GYNexpress',
+    category: 'Saúde / Aplicativo',
+    description: 'Aplicativo e sistema web para agendamento rápido de consultas e exames ginecológicos.',
     url: 'https://gynexpress.app.br/',
     image: healthThumb
   },

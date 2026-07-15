@@ -8,7 +8,7 @@ const stats = [
   { value: 100, suffix: '+', label: 'Sites Entregues' },
   { value: 30, suffix: '+', label: 'Automações e Apps' },
   { value: 5, suffix: '+', label: 'Anos de Experiência' },
-  { value: 100, suffix: '%', label: 'Atendimento Nacional' },
+  { value: 98, suffix: '%', label: 'Clientes Satisfeitos' },
 ];
 
 export default function StatsStrip() {

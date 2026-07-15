@@ -29,7 +29,7 @@ export default function Contact() {
                   className="inline-flex w-full h-16 items-center justify-center gap-3 rounded-xl bg-[#25D366] px-8 text-lg font-bold text-white shadow-lg transition-all hover:bg-[#20bd5a] hover:scale-[1.02]"
                 >
                   <WhatsAppIcon className="w-6 h-6" />
-                  Iniciar no WhatsApp
+                  Chamar no WhatsApp
                 </a>
               </div>
             </div>
