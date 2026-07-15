@@ -1,0 +1,84 @@
+import React, { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const stats = [
+  { value: 100, suffix: '+', label: 'Sites Entregues' },
+  { value: 30, suffix: '+', label: 'Automações e Apps' },
+  { value: 5, suffix: '+', label: 'Anos de Experiência' },
+  { value: 100, suffix: '%', label: 'Atendimento Nacional' },
+];
+
+export default function StatsStrip() {
+  const stripRef = useRef<HTMLDivElement>(null);
+  const countersRef = useRef<(HTMLSpanElement | null)[]>([]);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      countersRef.current.forEach((counter, i) => {
+        if (!counter) return;
+        
+        const targetValue = stats[i].value;
+        
+        gsap.to(counter, {
+          innerHTML: targetValue,
+          duration: 2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: stripRef.current,
+            start: "top 80%",
+            once: true,
+          },
+          snap: { innerHTML: 1 },
+          onUpdate: function() {
+            // Add suffix back during animation
+            counter.innerHTML = Math.round(Number(counter.innerHTML)) + stats[i].suffix;
+          },
+        });
+      });
+      
+      // Fade in labels
+      gsap.fromTo(
+        '.stat-label',
+        { opacity: 0, y: 10 },
+        { 
+          opacity: 1, 
+          y: 0, 
+          duration: 1, 
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: stripRef.current,
+            start: "top 80%",
+            once: true,
+          }
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={stripRef} className="bg-white py-16 border-b border-gray-100 relative z-20 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
+          {stats.map((stat, index) => (
+            <div key={index} className="flex flex-col items-center">
+              <span 
+                ref={el => countersRef.current[index] = el}
+                className="text-4xl md:text-5xl font-bold text-gray-900 mb-2 tracking-tight"
+              >
+                0{stat.suffix}
+              </span>
+              <span className="stat-label text-sm md:text-base font-medium text-gray-500 uppercase tracking-wider">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

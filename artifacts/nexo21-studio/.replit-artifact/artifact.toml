@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Nexo 21 Studio"
+version = "1.0.0"
+id = "artifacts/nexo21-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25561
+
+[services.development]
+run = "pnpm --filter @workspace/nexo21-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nexo21-studio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/nexo21-studio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25561"
+BASE_PATH = "/"
