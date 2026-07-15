@@ -1,2 +1,22 @@
+# Robots.txt para Nexo 21 Studio
+# Gerado automaticamente no build
+
 User-agent: *
 Allow: /
+
+# Sitemap
+Sitemap: https://nexo21studio.site/sitemap.xml
+
+# Não rastrear áreas administrativas/privadas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+Disallow: /*.json$
+Disallow: /*.xml$
+
+# Crawl-delay respeitoso
+Crawl-delay: 10
+
+# Host
+Host: https://nexo21studio.site

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, User, Phone, Briefcase, ChevronDown } from 'lucide-react';
+import { X, Send, User, Briefcase, ChevronDown } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 
 interface ContactModalProps {
@@ -18,13 +18,12 @@ const services = [
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Olá, Marcos! Meu nome é *${name}* e tenho interesse em: *${service || 'Serviço não especificado'}*.\n\n${message ? `${message}\n\n` : ''}Meu WhatsApp: *${phone}*`;
+    const text = `Olá, Marcos! Meu nome é *${name}* e tenho interesse em: *${service || 'Serviço não especificado'}*.${message ? `\n\n${message}` : ''}`;
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/5521999737492?text=${encoded}`, '_blank');
     onClose();
@@ -88,21 +87,6 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ex: João Silva"
-                    className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                  />
-                </div>
-
-                {/* Phone */}
-                <div className="space-y-1.5">
-                  <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
-                    <Phone className="w-4 h-4 text-blue-500" /> WhatsApp
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="(21) 99999-9999"
                     className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                   />
                 </div>

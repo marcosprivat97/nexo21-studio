@@ -1,5 +1,5 @@
 import React from 'react';
-import logoPath from "@assets/logo_nexo_21_1784143087051.png";
+import { Instagram } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,9 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-center md:items-start text-center md:text-left">
           
           <div className="flex flex-col items-center md:items-start">
-            <span className="inline-flex items-center bg-black rounded-xl px-2 py-1 shadow-md mb-4">
-              <img src={logoPath} alt="Nexo 21 Studio Logo" className="h-9 w-auto" />
-            </span>
+            <img src="/logo_nexo_21_transparent.png" alt="Nexo 21 Studio Logo" className="h-14 w-auto mb-4" />
             <p className="text-sm max-w-xs">
               Transformando ideias em experiências digitais de alto impacto. Design premium e performance para o seu negócio.
             </p>
@@ -31,9 +29,20 @@ export default function Footer() {
           <div className="flex flex-col items-center md:items-start">
             <h4 className="text-white font-bold mb-4">Contato</h4>
             <ul className="space-y-2 text-sm">
-              <li>Rio de Janeiro — Brasil</li>
+              <li>Rio de Janeiro - Brasil</li>
               <li><a href="mailto:nexo21studio@gmail.com" className="hover:text-primary transition-colors">nexo21studio@gmail.com</a></li>
               <li><a href="https://wa.me/5521999737492" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">(21) 99973-7492</a></li>
+              <li>
+                <a 
+                  href="https://instagram.com/nexo21studio" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="hover:text-primary transition-colors flex items-center gap-2"
+                >
+                  <Instagram className="w-4 h-4" />
+                  @nexo21studio
+                </a>
+              </li>
             </ul>
           </div>
 
