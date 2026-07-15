@@ -36,9 +36,9 @@ export default function WebVitals() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    import('web-vitals').then(({ onCLS, onFID, onFCP, onLCP, onTTFB }) => {
+    import('web-vitals').then(({ onCLS, onINP, onFCP, onLCP, onTTFB }) => {
       onCLS(sendToAnalytics);
-      onFID(sendToAnalytics);
+      onINP(sendToAnalytics);
       onFCP(sendToAnalytics);
       onLCP(sendToAnalytics);
       onTTFB(sendToAnalytics);
