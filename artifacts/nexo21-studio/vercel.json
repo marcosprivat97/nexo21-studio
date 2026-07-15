@@ -1,10 +1,9 @@
 {
-  "buildCommand": "pnpm install && pnpm run build",
+  "buildCommand": "pnpm install --no-frozen-lockfile && pnpm run build",
   "devCommand": "pnpm run dev",
-  "installCommand": "pnpm install",
+  "installCommand": "pnpm install --no-frozen-lockfile",
   "framework": "vite",
   "outputDirectory": "dist/public",
-  "packageManager": "pnpm@11.0.9",
   "rewrites": [
     {
       "source": "/(.*)",
