@@ -41,7 +41,7 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
           <p>Nexo 21 Studio © {currentYear}. Todos os direitos reservados.</p>
-          <p className="mt-2 md:mt-0">Feito com <span className="text-primary">♥</span> no Rio de Janeiro.</p>
+          <p className="mt-2 md:mt-0">Desenvolvido por <span className="text-primary font-medium">Dev Marcos Fernandes</span></p>
         </div>
       </div>
     </footer>
